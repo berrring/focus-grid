@@ -25,7 +25,6 @@ function render() {
     };
     habitsEl.append(row);
   });
-
   document.getElementById('scoreLbl').textContent = `${state.doneToday.length} / ${state.habits.length} TODAY`;
   renderHeatmap();
 }
@@ -36,7 +35,7 @@ function renderHeatmap() {
   for (let i = 83; i >= 0; i--) {
     const d = new Date(now); d.setDate(d.getDate() - i);
     const k = d.toISOString().slice(0, 10);
-    const lvl = state.history[k] || (i % 7 !== 0 && i % 5 === 0 ? 2 : i % 3 === 0 ? 1 : 0);
+    const lvl = state.history[k] || 0;
     const cell = document.createElement('div'); cell.className = `cell${lvl ? ` l${lvl}` : ''}`; cell.title = `${k}: level ${lvl}`;
     hm.append(cell);
   }
@@ -45,7 +44,8 @@ function renderHeatmap() {
 document.getElementById('addForm').onsubmit = (e) => {
   e.preventDefault();
   const inp = document.getElementById('habitInput');
-  const val = inp.value.trim(); if (!val) return;
+  const val = inp.value.trim();
+  if (!val || state.habits.includes(val)) return;
   state.habits.push(val); inp.value = ''; saveState(state); render();
 };
 render();
