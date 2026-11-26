@@ -6,5 +6,6 @@
 .habit { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,0.03); cursor: pointer; }
 .habit.done { border-color: rgba(50,255,159,0.5); background: rgba(50,255,159,0.09); }
 .heatmap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; }
-.cell { aspect-ratio: 1; border-radius: 4px; background: rgba(255,255,255,0.06); }
+.cell { aspect-ratio: 1; border-radius: 4px; background: rgba(255,255,255,0.06); transition: transform 120ms ease; }
+.cell:hover { transform: scale(1.12); outline: 1px solid var(--accent); }
 .l1 { background: #0e4429; } .l2 { background: #006d32; } .l3 { background: #26a641; } .l4 { background: #39d353; }
